@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marble × MeshyAI Explorer</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      canvas { display: block; }
+      #loading {
+        position: fixed; inset: 0; z-index: 100;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        background: #111; color: #fff; font-family: 'Segoe UI', system-ui, sans-serif;
+      }
+      #loading .bar { width: 300px; height: 4px; background: #333; margin-top: 16px; border-radius: 2px; }
+      #loading .bar-fill { height: 100%; width: 0%; background: #6cf; border-radius: 2px; transition: width 0.3s; }
+      #loading.hidden { display: none; }
+
+      /* --- Game-style control HUD --- */
+      #hud {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        pointer-events: none;
+        user-select: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        opacity: 0.85;
+        transition: opacity 0.3s;
+      }
+      .hud-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hud-key {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 28px;
+        padding: 0 8px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 5px;
+        color: #fff;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .hud-label {
+        color: rgba(255, 255, 255, 0.7);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading">
+      <div>Loading world...</div>
+      <div class="bar"><div class="bar-fill" id="load-progress"></div></div>
+    </div>
+    <div id="hud">
+      <div class="hud-row">
+        <span class="hud-key">W</span>
+        <span class="hud-key">A</span>
+        <span class="hud-key">S</span>
+        <span class="hud-key">D</span>
+        <span class="hud-label">Move</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-key">Shift</span>
+        <span class="hud-label">Run</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-key">Space</span>
+        <span class="hud-label">Jump</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-key">T</span>
+        <span class="hud-label">Talk</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-key">Mouse</span>
+        <span class="hud-label">Look around</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-key">Click</span>
+        <span class="hud-label">Lock cursor</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
